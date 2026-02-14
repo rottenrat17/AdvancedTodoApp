@@ -1,0 +1,37 @@
+import Foundation
+
+struct TaskItem: Identifiable, Codable, Hashable {
+    var id: UUID
+    var title: String
+    var notes: String
+    var taskTypeId: UUID
+    var dueDate: Date
+    var isCompleted: Bool
+    var createdAt: Date
+
+    init(
+        id: UUID = UUID(),
+        title: String,
+        notes: String = "",
+        taskTypeId: UUID,
+        dueDate: Date,
+        isCompleted: Bool = false,
+        createdAt: Date = Date()
+    ) {
+        self.id = id
+        self.title = title
+        self.notes = notes
+        self.taskTypeId = taskTypeId
+        self.dueDate = dueDate
+        self.isCompleted = isCompleted
+        self.createdAt = createdAt
+    }
+
+    var isOverdue: Bool {
+        !isCompleted && dueDate < Date()
+    }
+
+    var isDueSoon: Bool {
+        !isCompleted && !isOverdue && dueDate.timeIntervalSinceNow < 24 * 3600
+    }
+}
